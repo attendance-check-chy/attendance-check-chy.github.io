@@ -38,14 +38,17 @@ body>*{position:relative;z-index:1}
 .brand b{display:block;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand span{display:block;font-size:.8rem;color:var(--mute);margin-top:2px}
 .mast-user{margin-left:auto;display:flex;align-items:center;gap:10px;position:relative}
-.av{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background-size:cover;background-position:center;flex:none;border:2px solid var(--card);box-shadow:0 0 0 2px var(--navy)}
-.av-btn{padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.av-btn:hover{transform:scale(1.06)}
-.av-btn:active{transform:scale(.95)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background-size:cover;background-position:center;flex:none;border:2px solid var(--card);box-shadow:0 0 0 2px var(--navy);overflow:hidden}
+.av.av-empty{background:#cfd6e6;color:#ffffff;box-shadow:0 0 0 2px var(--line)}
+:root[data-theme="dark"] .av.av-empty{background:#2a3150;color:#9aa1c4}
+.av-wrap{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--mute);transition:transform .15s,color .15s}
+.av-wrap:hover{transform:scale(1.05);color:var(--brandtxt)}
+.av-wrap:active{transform:scale(.95)}
+.av-lbl{font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.01em}
 .sync{font-size:11.5px;color:var(--mute);white-space:nowrap}
 
 /* Profile Dropdown Menu */
-.prof-menu{position:absolute;right:0;top:52px;width:230px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px -10px rgba(15,23,42,.28);padding:8px;z-index:100;animation:pmDrop .16s ease}
+.prof-menu{position:absolute;right:0;top:62px;width:230px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px -10px rgba(15,23,42,.28);padding:8px;z-index:100;animation:pmDrop .16s ease}
 @keyframes pmDrop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 .pm-head{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
 .pm-head b{display:block;font-size:.94rem;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -66,8 +69,15 @@ main{max-width:980px;width:100%;margin:0 auto;padding:22px 16px 40px;flex:1}
 .pg-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 4px}
 .sub{color:var(--mute);font-size:.88rem;margin:0 0 16px}
 
+/* Notice Banner */
+.notice-bar{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:14px;margin-bottom:16px;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:color-mix(in srgb,var(--navy) 10%,var(--card));color:var(--ink)}
+.notice-bar.n-warn{background:color-mix(in srgb,var(--saffron) 14%,var(--card));border-color:color-mix(in srgb,var(--saffron) 45%,var(--line))}
+.notice-bar.n-urgent{background:color-mix(in srgb,var(--a) 12%,var(--card));border-color:color-mix(in srgb,var(--a) 40%,var(--line));color:var(--a)}
+.notice-bar .n-ic{font-size:1.1rem;line-height:1.2;flex:none}
+.notice-bar .n-txt{flex:1;line-height:1.45;white-space:pre-wrap}
+
 .card,.sc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden}
-.ch{background:transparent;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch{background:transparent;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ch b{font-size:.98rem;font-weight:700;color:var(--ink)}
 .ch span{font-size:.78rem;color:var(--mute)}
 .cb{padding:18px}
@@ -98,6 +108,7 @@ main{max-width:980px;width:100%;margin:0 auto;padding:22px 16px 40px;flex:1}
 .wa-btn{background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 8px 18px -8px rgba(22,163,74,.7)}
 .danger{color:var(--a)}
 .danger:hover{background:var(--a)!important;color:#fff!important;border-color:var(--a)!important}
+.sm-btn{min-height:32px!important;padding:0 11px!important;font-size:.78rem!important;border-radius:9px!important}
 
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
 .sum div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);position:relative;overflow:hidden}
@@ -141,8 +152,8 @@ button.lb{all:unset;display:flex;align-items:flex-start;justify-content:center;c
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .note{font-size:.8rem;color:var(--mute);margin:14px 0 0;background:color-mix(in srgb,var(--saffron) 10%,var(--card));border:1px solid color-mix(in srgb,var(--saffron) 35%,var(--line));padding:12px 14px;border-radius:12px}
 
-.tabs{display:inline-flex;gap:4px;margin-bottom:16px;padding:5px;background:var(--head-bg);border:1px solid var(--line);border-radius:999px}
-.tabs button{border:0;background:none;color:var(--mute);padding:9px 20px;font:700 .86rem/1 inherit;cursor:pointer;border-radius:999px;transition:.15s}
+.tabs{display:inline-flex;gap:4px;margin-bottom:16px;padding:5px;background:var(--head-bg);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}
+.tabs button{border:0;background:none;color:var(--mute);padding:9px 16px;font:700 .84rem/1 inherit;cursor:pointer;border-radius:999px;transition:.15s}
 .tabs button.on{background:var(--card);color:var(--brandtxt);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 
 .hrs{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-top:6px;overflow-x:auto;padding-bottom:2px}
@@ -158,11 +169,37 @@ button.lb{all:unset;display:flex;align-items:flex-start;justify-content:center;c
 .ed label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin:14px 0 6px}
 .ed label.up{margin:0}
 .ed input,.ed select,.ed textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--head-bg);color:var(--ink);font:inherit;padding:0 14px;transition:.15s}
+.ed input[type="checkbox"]{width:auto;min-height:auto;accent-color:var(--navy);transform:scale(1.2);cursor:pointer}
 .ed input:focus,.ed select:focus,.ed textarea:focus{border-color:var(--navy);background:var(--card);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--navy) 16%,transparent)}
 .ed textarea{min-height:100px;padding:12px 14px;resize:vertical}
 .edp{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .tg{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:.88rem;font-weight:600}
 .tg input{width:72px;min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;padding:0 10px}
+
+/* Admin Panel */
+.adm-hero{background:linear-gradient(135deg,#0f172a 0%,#312e81 60%,#4f46e5 100%);color:#fff;border-radius:20px;padding:20px 22px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 14px 30px -14px rgba(15,23,42,.55)}
+.adm-hero h1{margin:0;font-size:1.35rem;font-weight:800}
+.adm-hero p{margin:4px 0 0;font-size:.84rem;color:rgba(255,255,255,.8)}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media (max-width:720px){.adm-stats{grid-template-columns:1fr 1fr}}
+.adm-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.adm-stats b{display:block;font-size:1.55rem;font-weight:800;color:var(--brandtxt);font-variant-numeric:tabular-nums}
+.adm-stats span{font-size:.76rem;color:var(--mute)}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.adm-row:first-child{border-top:0;padding-top:2px}
+.adm-info{flex:1;min-width:180px}
+.adm-info b{display:block;font-size:.92rem;color:var(--ink)}
+.adm-info span{display:block;font-size:.78rem;color:var(--mute);margin-top:2px}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--brandtxt)}
+.badge.b-ok{background:color-mix(in srgb,var(--p) 15%,transparent);color:var(--p)}
+.badge.b-warn{background:color-mix(in srgb,var(--saffron) 18%,transparent);color:var(--l)}
+.chk-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--head-bg);border:1px solid var(--line);margin-top:12px;cursor:pointer;font-size:.88rem;font-weight:600}
+.tt-edit-tbl input{min-height:36px;padding:0 8px;font-size:.8rem;min-width:95px}
+.tt-edit-tbl td{padding:6px 4px;vertical-align:middle}
+.fb-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--head-bg)}
+.fb-card.resolved{opacity:.68}
+.fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.fb-msg-txt{font-size:.88rem;color:var(--ink);white-space:pre-wrap;margin:6px 0 10px;background:var(--card);padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
 
 /* Support & donors */
 .hero{background:var(--grad);color:#fff;border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 14px 30px -14px rgba(79,70,229,.7);position:relative;overflow:hidden}
@@ -293,7 +330,6 @@ details.fb{animation:rise .6s .36s ease both}
 /* More donation motion */
 @keyframes wordIn{from{opacity:0;transform:translateY(60%) rotateX(-70deg)}to{opacity:1;transform:none}}
 @keyframes frameglow{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}50%{box-shadow:0 0 0 6px rgba(99,102,241,.18)}}
-@keyframes scanunused{0%{top:14px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:196px;opacity:0}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @keyframes swap{0%{transform:scale(.3) rotate(-30deg);opacity:0}60%{transform:scale(1.3) rotate(8deg)}100%{transform:none;opacity:1}}
 @keyframes fall{0%{transform:translateY(-40px) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(105vh) rotate(540deg);opacity:1}}
@@ -304,14 +340,7 @@ details.fb{animation:rise .6s .36s ease both}
 .mo-tog:hover{background:rgba(255,255,255,.25)}
 .don-tag{vertical-align:middle}
 .rw{display:inline-block;color:#fde68a;perspective:300px;animation:wordIn .5s both}
-.rw.swap{animation:wordIn .5s both}
-.impact{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--saffron) 12%,var(--card));border:1px solid color-mix(in srgb,var(--saffron) 40%,var(--line));font-size:.86rem;font-weight:600}
-.imp-em{font-size:1.9rem;line-height:1;display:inline-block}
-.imp-em.go{animation:swap .5s both}
-.pay-big{gap:10px}
-.arr{font-style:normal;font-size:1.2rem;display:inline-block;animation:nudge 1.2s ease-in-out infinite}
-.qr-wrap{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;overflow:hidden}
-.qr-wrap{animation:frameglow 3s ease-in-out infinite}
+.qr-wrap{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;overflow:hidden;animation:frameglow 3s ease-in-out infinite}
 .wall-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .wall-stats div{border-radius:14px;padding:12px;text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--navy) 12%,var(--card)),color-mix(in srgb,#ec4899 10%,var(--card)));border:1px solid var(--line)}
 .wall-stats b{display:block;font-size:1.5rem;font-weight:800;color:var(--brandtxt);font-variant-numeric:tabular-nums}
@@ -321,7 +350,7 @@ details.fb{animation:rise .6s .36s ease both}
 .toast{position:fixed;left:50%;bottom:26px;z-index:1000;background:var(--grad);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;box-shadow:0 14px 30px -10px rgba(79,70,229,.8);opacity:0;pointer-events:none}
 .toast.show{animation:toastIn 2.6s ease both}
 .ck{display:inline-block;animation:check .4s both}
-html:not(.fm) .don-hero,html:not(.fm) .don-hero *,html:not(.fm) .don-grid>.card,html:not(.fm) .pay-big,html:not(.fm) .pay-big::after,html:not(.fm) .qr-wrap,html:not(.fm) .arr,html:not(.fm) .pd *,html:not(.fm) .donor-row,html:not(.fm) details.fb,html:not(.fm) .steps i,html:not(.fm) .wall-empty div{animation:none!important}
+html:not(.fm) .don-hero,html:not(.fm) .don-hero *,html:not(.fm) .don-grid>.card,html:not(.fm) .pay-big,html:not(.fm) .pay-big::after,html:not(.fm) .qr-wrap,html:not(.fm) .pd *,html:not(.fm) .donor-row,html:not(.fm) details.fb,html:not(.fm) .steps i,html:not(.fm) .wall-empty div{animation:none!important}
 
 @keyframes wlpop{0%,100%{transform:scale(1) rotate(0)}15%{transform:scale(1.5) rotate(-14deg)}30%{transform:scale(.9) rotate(10deg)}45%{transform:scale(1.15) rotate(0)}}
 .wall-line{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
@@ -359,7 +388,10 @@ html:not(.fm) .wl-ic{animation:none!important}
     </div>
     <div class="mast-user" id="mast-user" hidden>
       <span class="sync" id="sync-st"></span>
-      <button type="button" class="av av-btn" id="av" aria-label="Open profile menu" aria-expanded="false"></button>
+      <button type="button" class="av-wrap" id="av-btn" aria-label="Open profile menu" aria-expanded="false">
+        <span class="av" id="av"></span>
+        <span class="av-lbl" id="av-lbl">Profile</span>
+      </button>
       <div class="prof-menu" id="prof-menu" hidden>
         <div class="pm-head">
           <b id="pm-name">Student</b>
@@ -387,6 +419,18 @@ html:not(.fm) .wl-ic{animation:none!important}
 </nav>
 
 <main>
+  <!-- MAINTENANCE VIEW (When enabled by Admin for non-admins) -->
+  <section id="maint-view" class="auth-wrap" hidden>
+    <div class="card">
+      <div class="cb" style="text-align:center;padding:34px 22px">
+        <div style="font-size:2.6rem;margin-bottom:8px">🛠️</div>
+        <h2 class="pg-title" style="margin-bottom:8px">Portal Under Maintenance</h2>
+        <p class="sub" id="maint-msg-txt" style="margin-bottom:20px">We are making a few quick updates. Please check back shortly.</p>
+        <button type="button" id="maint-admin-btn" class="link-btn">Admin Login</button>
+      </div>
+    </div>
+  </section>
+
   <!-- LOGIN / REGISTRATION VIEW -->
   <section id="auth-view" class="auth-wrap">
     <div class="card ed">
@@ -424,8 +468,13 @@ html:not(.fm) .wl-ic{animation:none!important}
     <p class="note"><strong>Instructions:</strong> Register once with your email and password. You will stay logged in automatically on this browser until you click Logout. For an app-like experience on phone, open in Chrome and tap <em>Add to Home screen</em>.</p>
   </section>
 
-  <!-- MAIN PORTAL VIEWS (Hidden until logged in) -->
+  <!-- STUDENT PORTAL VIEWS -->
   <div id="app-view" hidden>
+    <div id="notice-bar" class="notice-bar" hidden>
+      <span class="n-ic" id="notice-ic">📢</span>
+      <div class="n-txt" id="notice-txt"></div>
+    </div>
+
     <section id="pg-home">
       <div class="prof-bar">
         <div class="pi"><h1 id="pn">Welcome, Student</h1><div class="sub" id="pm" style="margin:2px 0 0"></div></div>
@@ -458,7 +507,7 @@ html:not(.fm) .wl-ic{animation:none!important}
       <div class="card ed" id="ed">
         <div class="ch"><b>Profile Details</b><span id="prof-id"></span></div>
         <div class="cb">
-          <div class="edp"><div class="av" id="av2" style="width:52px;height:52px;font-size:20px"></div><label class="pb up">Upload Photo<input type="file" id="ph" accept="image/*" hidden></label></div>
+          <div class="edp"><div class="av" id="av2" style="width:56px;height:56px;font-size:20px"></div><label class="pb up">Upload Photo<input type="file" id="ph" accept="image/*" hidden></label></div>
           <label for="nm">Full Name</label><input id="nm" maxlength="40" placeholder="Enter your full name">
           <label for="sm">Semester</label><select id="sm"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
           <label for="br">Branch / Department</label><input id="br" maxlength="40" placeholder="e.g. EEE">
@@ -509,6 +558,172 @@ html:not(.fm) .wl-ic{animation:none!important}
       <p class="note"><strong>Note:</strong> No-class and unmarked hours are excluded from percentage calculations. On lab hours, click the dotted subject label to switch between batch options.</p>
     </section>
   </div>
+
+  <!-- ADMIN PANEL (Auto-detected for admin email only) -->
+  <section id="admin-view" hidden>
+    <div class="adm-hero">
+      <div>
+        <h1>Admin Control Panel</h1>
+        <p id="adm-email-lbl">Signed in as Administrator</p>
+      </div>
+      <div class="tools">
+        <button type="button" id="adm-refresh" class="pb" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff">↻ Refresh Data</button>
+      </div>
+    </div>
+
+    <div class="adm-stats">
+      <div><b id="as-users">–</b><span>Registered Students</span></div>
+      <div><b id="as-don-amt">–</b><span>Total Support</span></div>
+      <div><b id="as-don-cnt">–</b><span>Supporters</span></div>
+      <div><b id="as-fb-open">–</b><span>Open Feedback</span></div>
+    </div>
+
+    <div class="tabs" id="adm-tabs">
+      <button type="button" data-atab="don" class="on">Top Supporters</button>
+      <button type="button" data-atab="users">Students</button>
+      <button type="button" data-atab="fb">Feedback</button>
+      <button type="button" data-atab="notice">Notice</button>
+      <button type="button" data-atab="tt">Timetable &amp; Settings</button>
+    </div>
+
+    <!-- Admin Tab 1: Top Supporters -->
+    <div id="at-don">
+      <div class="grid2">
+        <div class="card ed">
+          <div class="ch"><b id="adm-don-form-title">Add Supporter</b><span id="adm-don-edit-tag"></span></div>
+          <form id="adm-don-form" class="cb">
+            <input type="hidden" id="adm-don-id">
+            <label for="adm-don-name">Supporter Name</label>
+            <input id="adm-don-name" required maxlength="40" placeholder="e.g. Rahul K">
+            <label for="adm-don-amt">Amount (₹)</label>
+            <input id="adm-don-amt" type="number" required min="1" step="1" placeholder="e.g. 50">
+            <div class="tools" style="margin-top:16px">
+              <button type="submit" id="adm-don-save" class="pri">Save Supporter</button>
+              <button type="button" id="adm-don-cancel" hidden>Cancel Edit</button>
+            </div>
+            <div class="ok" id="adm-don-msg" hidden></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="ch"><b>Current Supporters</b><span id="adm-don-count">0</span></div>
+          <div class="cb" id="adm-don-list"><p class="ms">Loading...</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 2: Students Overview -->
+    <div id="at-users" hidden>
+      <div class="card ed">
+        <div class="ch"><b>Registered Students</b><span id="adm-u-count">0 students</span></div>
+        <div class="cb">
+          <input id="adm-u-search" placeholder="Search by name, Student ID, branch, or email..." style="margin-bottom:14px">
+          <div id="adm-u-list"><p class="ms">Loading...</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 3: Feedback Inbox -->
+    <div id="at-fb" hidden>
+      <div class="card">
+        <div class="ch"><b>Student Feedback Inbox</b><span id="adm-fb-count">0 messages</span></div>
+        <div class="cb" id="adm-fb-list"><p class="ms">Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 4: Notice Banner -->
+    <div id="at-notice" hidden>
+      <div class="card ed">
+        <div class="ch"><b>Announcement / Notice Banner</b><span>Shown at top of Student Portal</span></div>
+        <div class="cb">
+          <label class="chk-row" for="adm-n-on">
+            <input type="checkbox" id="adm-n-on">
+            <span>Show Notice Banner to all students</span>
+          </label>
+          <label for="adm-n-type">Banner Style</label>
+          <select id="adm-n-type">
+            <option value="info">Info (Blue/Indigo)</option>
+            <option value="warn">Warning / Holiday (Amber)</option>
+            <option value="urgent">Urgent / Exam Alert (Red)</option>
+          </select>
+          <label for="adm-n-txt">Notice Message</label>
+          <textarea id="adm-n-txt" maxlength="400" placeholder="e.g. Tomorrow is a holiday due to college arts festival!"></textarea>
+          <div class="tools" style="margin-top:16px">
+            <button type="button" id="adm-n-save" class="pri">Save Notice</button>
+          </div>
+          <div class="ok" id="adm-n-msg" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tab 5: Timetable, Subjects & Portal Settings -->
+    <div id="at-tt" hidden>
+      <div class="card ed">
+        <div class="ch"><b>Portal &amp; Payment Settings</b><span>Live without code edits</span></div>
+        <div class="cb">
+          <div class="grid2">
+            <div>
+              <label for="adm-s-upi">UPI ID</label>
+              <input id="adm-s-upi" placeholder="9526515114@ybl">
+            </div>
+            <div>
+              <label for="adm-s-wa">WhatsApp Number (with 91)</label>
+              <input id="adm-s-wa" placeholder="919526515114">
+            </div>
+          </div>
+          <label class="chk-row" for="adm-s-maint">
+            <input type="checkbox" id="adm-s-maint">
+            <span>Enable Maintenance Mode (pauses student access while you update)</span>
+          </label>
+          <label for="adm-s-mmsg">Maintenance Message</label>
+          <input id="adm-s-mmsg" placeholder="We are making a few quick updates. Please check back shortly.">
+          <div class="tools" style="margin-top:16px">
+            <button type="button" id="adm-s-save" class="pri">Save Portal Settings</button>
+          </div>
+          <div class="ok" id="adm-s-msg" hidden></div>
+        </div>
+      </div>
+
+      <div class="card ed">
+        <div class="ch"><b>Subjects &amp; Faculty List</b><span>Used in Schedule &amp; Summary</span></div>
+        <div class="cb">
+          <div id="adm-sub-list"></div>
+          <div class="grid2" style="margin-top:14px;align-items:end">
+            <div>
+              <label for="adm-sub-code">Subject Short Name</label>
+              <input id="adm-sub-code" placeholder="e.g. M2">
+            </div>
+            <div>
+              <label for="adm-sub-fac">Faculty Name</label>
+              <input id="adm-sub-fac" placeholder="e.g. Dr. Ramesh">
+            </div>
+          </div>
+          <div class="tools" style="margin-top:12px">
+            <button type="button" id="adm-sub-add" class="pb">+ Add / Update Subject</button>
+            <button type="button" id="adm-sub-save" class="pri">Save Subjects to Database</button>
+          </div>
+          <div class="ok" id="adm-sub-msg" hidden></div>
+        </div>
+      </div>
+
+      <div class="card ed">
+        <div class="ch"><b>Weekly Timetable Editor</b><span>Use " / " for lab batches (e.g. PC Lab / EC WS)</span></div>
+        <div class="cb">
+          <div class="tbl-wrap">
+            <table class="tt-edit-tbl">
+              <thead><tr><th>Day</th><th>H1</th><th>H2</th><th>H3</th><th>H4</th><th>H5</th><th>H6</th></tr></thead>
+              <tbody id="adm-tt-rows"></tbody>
+            </table>
+          </div>
+          <div class="tools" style="margin-top:16px">
+            <button type="button" id="adm-tt-save" class="pri">Save Timetable</button>
+            <button type="button" id="adm-tt-reset" class="danger">Reset to Default Timetable</button>
+          </div>
+          <div class="ok" id="adm-tt-msg" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- SUPPORT & FEEDBACK (Accessible Before & After Login) -->
   <section id="pg-sup" hidden>
@@ -580,7 +795,7 @@ html:not(.fm) .wl-ic{animation:none!important}
       </div>
     </div>
 
-    <!-- FEEDBACK: secondary, collapsed -->
+    <!-- FEEDBACK: secondary, collapsed (saves directly to Firestore) -->
     <details class="fb">
       <summary>
         <span class="fb-ic">💬</span>
@@ -602,8 +817,9 @@ html:not(.fm) .wl-ic{animation:none!important}
         </select>
         <label for="fb-msg">Message</label>
         <textarea id="fb-msg" maxlength="600" placeholder="Enter your feedback or issue details..."></textarea>
-        <div class="tools" style="margin-top:12px"><button type="button" id="fb-send" class="pb" style="flex:1">Send Feedback</button></div>
+        <div class="tools" style="margin-top:12px"><button type="button" id="fb-send" class="pri" style="flex:1">Send Feedback</button></div>
         <div class="ok" id="fb-ok" hidden></div>
+        <div class="err" id="fb-err" hidden></div>
       </div>
     </details>
   </section>
@@ -624,18 +840,45 @@ import {
   sendPasswordResetEmail, signOut, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore, doc, getDoc, setDoc,
+  getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
   collection, getDocs, query, orderBy, limit
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 window.__portalLoaded = true;
 
-// === UPDATE YOUR UPI, WHATSAPP & FEEDBACK EMAIL HERE ===
-const CFG = {
+// === ADMIN EMAIL (Auto-Detect) ===
+const ADMIN_EMAIL = "pabhinay763@gmail.com";
+
+// === DEFAULT PORTAL CONFIG (Overridden by Firestore settings/portal) ===
+const DEFAULT_CFG = {
   upiId: "9526515114@ybl",
   upiName: "Student Attendance Portal",
-  whatsappNumber: "919526515114", // Country code 91 + 10-digit WhatsApp number
+  whatsappNumber: "919526515114",
   feedbackEmail: "pabhinay763@gmail.com"
+};
+let CFG = { ...DEFAULT_CFG };
+
+const DEFAULT_SUB = {
+  "M1":"Ms. Aneesha / Ms. Jaya P","CH":"Mr. Noushad","BE":"Ms. Aswathi Krishna RJ",
+  "BEC":"EC Dept","PC":"Mr. Dinulal","CNS":"Mr. Noushad","ETW":"Ms. Faitha Subair",
+  "LANG LA B":"Ms. Faitha Subair","Idea Lab":"Faculty not listed","EE WS":"Ms. Archa S P",
+  "EC WS":"Dr. Haseena BA","PC Lab":"Poncy, CS Dept","CH Lab":"Mr. Noushad"
+};
+const DEFAULT_TT = {
+  1:["Idea Lab","PC","M1","CH",["PC Lab","EC WS"],["PC Lab","EC WS"]],
+  2:["BEC","M1","CNS","M1","LANG LA B","LANG LA B"],
+  3:["CH",["EC WS","PC Lab"],["EC WS","PC Lab"],"CNS","PC","BE"],
+  4:["M1","PC","BE","CH","BEC","CNS"],
+  5:["EE WS","EE WS","EE WS","ETW","CH Lab","CH Lab"]
+};
+let SUB = { ...DEFAULT_SUB };
+let TT = JSON.parse(JSON.stringify(DEFAULT_TT));
+let portalSettings = {
+  noticeEnabled: false,
+  noticeText: "",
+  noticeType: "info",
+  maintenanceMode: false,
+  maintenanceMsg: "We are making a few quick updates. Please check back shortly."
 };
 
 // === YOUR FIREBASE CONFIG ===
@@ -655,10 +898,10 @@ const db = getFirestore(app);
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
-// Warn if opened via file://
 if (location.protocol === "file:") {
-  $("auth-err").textContent = "Open this file using VS Code Live Server or a web host (Netlify / GitHub Pages). Direct file:// opening blocks Firebase login.";
+  $("auth-err").textContent = "Open this file using VS Code Live Server or a web host (GitHub Pages). Direct file:// opening blocks Firebase login.";
   $("auth-err").hidden = false;
 }
 
@@ -676,7 +919,8 @@ const applyTheme = () => {
 $("th-tog").onclick = () => { dk = !dk; try { localStorage.setItem("att:theme", dk ? "dark" : "light"); } catch(e) {} applyTheme(); };
 applyTheme();
 
-// === App State ===
+// === Icons & App State ===
+const SVG_USER = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.87 0-7 2.24-7 5v1h14v-1c0-2.76-3.13-5-7-5z"/></svg>';
 const SVG_TICK = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
 const SVG_CROSS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>';
 const SVG_DASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12h14"/></svg>';
@@ -684,25 +928,83 @@ const SVG_DASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" st
 const S = [["Unmarked",""],["Present",SVG_TICK],["Absent",SVG_CROSS],["No class",SVG_DASH]];
 const COL = ["","var(--p)","var(--a)","var(--lo)"];
 const DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const SUB = {"M1":"Ms. Aneesha / Ms. Jaya P","CH":"Mr. Noushad","BE":"Ms. Aswathi Krishna RJ","BEC":"EC Dept","PC":"Mr. Dinulal","CNS":"Mr. Noushad","ETW":"Ms. Faitha Subair","LANG LA B":"Ms. Faitha Subair","Idea Lab":"Faculty not listed","EE WS":"Ms. Archa S P","EC WS":"Dr. Haseena BA","PC Lab":"Poncy, CS Dept","CH Lab":"Mr. Noushad"};
-const L1 = ["PC Lab","EC WS"], L2 = ["EC WS","PC Lab"];
-const TT = {1:["Idea Lab","PC","M1","CH",L1,L1],2:["BEC","M1","CNS","M1","LANG LA B","LANG LA B"],3:["CH",L2,L2,"CNS","PC","BE"],4:["M1","PC","BE","CH","BEC","CNS"],5:["EE WS","EE WS","EE WS","ETW","CH Lab","CH Lab"]};
 
-let uid = null, studentId = "", data = {}, alt = {}, P = {name:"", sem:"1", branch:"", photo:""}, tmp = "";
+let uid = null, userEmail = "", isAdmin = false, studentId = "", data = {}, alt = {}, P = {name:"", sem:"1", branch:"", photo:""}, tmp = "";
+let allowAuthDuringMaint = false;
 const now = new Date();
 let y = now.getFullYear(), m = now.getMonth();
 
-// === Cloud Sync ===
+// === Load Dynamic Settings from Firestore ===
+function applyPortalSettingsUI() {
+  $("upi-txt").textContent = CFG.upiId;
+  const nb = $("notice-bar");
+  if (portalSettings.noticeEnabled && portalSettings.noticeText.trim()) {
+    nb.hidden = false;
+    nb.className = "notice-bar" + (portalSettings.noticeType === "warn" ? " n-warn" : portalSettings.noticeType === "urgent" ? " n-urgent" : "");
+    $("notice-ic").textContent = portalSettings.noticeType === "urgent" ? "🚨" : portalSettings.noticeType === "warn" ? "⚠️" : "📢";
+    $("notice-txt").textContent = portalSettings.noticeText;
+  } else {
+    nb.hidden = true;
+  }
+  $("maint-msg-txt").textContent = portalSettings.maintenanceMsg || "We are making a few quick updates. Please check back shortly.";
+
+  if (portalSettings.maintenanceMode && !isAdmin && !allowAuthDuringMaint) {
+    $("maint-view").hidden = false;
+    $("auth-view").hidden = true;
+    $("app-view").hidden = true;
+    $("pg-sup").hidden = true;
+    $("topnav").hidden = true;
+  } else if (!isAdmin) {
+    $("maint-view").hidden = true;
+    if (uid) {
+      $("app-view").hidden = false;
+      $("topnav").hidden = false;
+    } else if ($("pg-sup").hidden) {
+      $("auth-view").hidden = false;
+    }
+  }
+}
+
+async function loadPortalSettings() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "portal"));
+    if (snap.exists()) {
+      const s = snap.data();
+      if (s.upiId) CFG.upiId = s.upiId;
+      if (s.whatsappNumber) CFG.whatsappNumber = s.whatsappNumber;
+      portalSettings.noticeEnabled = !!s.noticeEnabled;
+      portalSettings.noticeText = s.noticeText || "";
+      portalSettings.noticeType = s.noticeType || "info";
+      portalSettings.maintenanceMode = !!s.maintenanceMode;
+      portalSettings.maintenanceMsg = s.maintenanceMsg || portalSettings.maintenanceMsg;
+      if (s.subjects && Object.keys(s.subjects).length) SUB = s.subjects;
+      if (s.timetable && Object.keys(s.timetable).length) TT = s.timetable;
+    }
+  } catch (err) {
+    console.warn("Using default settings:", err.message);
+  }
+  applyPortalSettingsUI();
+  if (uid && !isAdmin) render();
+}
+
+$("maint-admin-btn").onclick = () => {
+  allowAuthDuringMaint = true;
+  $("maint-view").hidden = true;
+  $("auth-view").hidden = false;
+};
+
+// === Cloud Sync (Students) ===
 let syncTimer = null;
 function setSync(txt) { $("sync-st").textContent = txt; }
 function saveCloud() {
-  if (!uid) return;
+  if (!uid || isAdmin) return;
   setSync("Saving...");
   clearTimeout(syncTimer);
   syncTimer = setTimeout(async () => {
     try {
       await setDoc(doc(db, "users", uid), {
         studentId,
+        email: userEmail,
         attendance: data,
         alt,
         target: $("tg").value || "75",
@@ -719,13 +1021,13 @@ function saveCloud() {
 // === Profile Dropdown Controls ===
 function closeProfMenu() {
   $("prof-menu").hidden = true;
-  $("av").setAttribute("aria-expanded", "false");
+  $("av-btn").setAttribute("aria-expanded", "false");
 }
-$("av").onclick = (e) => {
+$("av-btn").onclick = (e) => {
   e.stopPropagation();
   const isOpen = !$("prof-menu").hidden;
   $("prof-menu").hidden = isOpen;
-  $("av").setAttribute("aria-expanded", String(!isOpen));
+  $("av-btn").setAttribute("aria-expanded", String(!isOpen));
 };
 document.addEventListener("click", (e) => {
   if (!e.target.closest("#mast-user")) closeProfMenu();
@@ -769,16 +1071,18 @@ $("auth-form").onsubmit = async (e) => {
   try {
     if (isReg) {
       const cred = await createUserWithEmailAndPassword(auth, email, pw);
-      const initName = $("auth-name").value.trim();
-      const rawId = ($("auth-id").value.trim() || email.split("@")[0]).toUpperCase();
-      await setDoc(doc(db, "users", cred.user.uid), {
-        studentId: rawId,
-        email,
-        attendance: {},
-        alt: {},
-        target: "75",
-        profile: { name: initName, sem: "1", branch: "", photo: "" }
-      });
+      if (email.toLowerCase() !== ADMIN_EMAIL) {
+        const initName = $("auth-name").value.trim();
+        const rawId = ($("auth-id").value.trim() || email.split("@")[0]).toUpperCase();
+        await setDoc(doc(db, "users", cred.user.uid), {
+          studentId: rawId,
+          email,
+          attendance: {},
+          alt: {},
+          target: "75",
+          profile: { name: initName, sem: "1", branch: "", photo: "" }
+        });
+      }
     } else {
       await signInWithEmailAndPassword(auth, email, pw);
     }
@@ -818,27 +1122,57 @@ $("back-login-btn").onclick = () => {
   window.scrollTo(0, 0);
 };
 
-$("logout-btn").onclick = () => { closeProfMenu(); signOut(auth); };
+$("logout-btn").onclick = () => { closeProfMenu(); allowAuthDuringMaint = false; signOut(auth); };
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    uid = null; studentId = ""; data = {}; alt = {}; P = {name:"", sem:"1", branch:"", photo:""};
+    uid = null; userEmail = ""; isAdmin = false; studentId = ""; data = {}; alt = {}; P = {name:"", sem:"1", branch:"", photo:""};
     closeProfMenu();
-    $("auth-view").hidden = false;
     $("app-view").hidden = true;
+    $("admin-view").hidden = true;
     $("pg-sup").hidden = true;
     $("back-login-wrap").hidden = true;
     $("topnav").hidden = true;
     $("mast-user").hidden = true;
+    applyPortalSettingsUI();
     return;
   }
   uid = user.uid;
-  studentId = (user.email || "").split("@")[0].toUpperCase();
+  userEmail = (user.email || "").toLowerCase();
+  isAdmin = userEmail === ADMIN_EMAIL;
+
   $("auth-view").hidden = true;
   $("back-login-wrap").hidden = true;
+  $("maint-view").hidden = true;
+  $("mast-user").hidden = false;
+
+  // === ADMIN AUTO-DETECT ===
+  if (isAdmin) {
+    $("app-view").hidden = true;
+    $("pg-sup").hidden = true;
+    $("topnav").hidden = true;
+    $("admin-view").hidden = false;
+    $("pm-edit").hidden = true;
+    $("av-lbl").textContent = "Admin";
+    $("pm-name").textContent = "Administrator";
+    $("pm-meta").textContent = user.email;
+    $("adm-email-lbl").textContent = "Signed in as " + user.email;
+    paintAv($("av"), "", "");
+    setSync("Admin Mode");
+    await loadAdminAll();
+    return;
+  }
+
+  // === STUDENT VIEW ===
+  $("admin-view").hidden = true;
+  $("pm-edit").hidden = false;
+  $("av-lbl").textContent = "Profile";
+  studentId = (user.email || "").split("@")[0].toUpperCase();
+  applyPortalSettingsUI();
+  if (portalSettings.maintenanceMode) return;
+
   $("app-view").hidden = false;
   $("topnav").hidden = false;
-  $("mast-user").hidden = false;
   setSync("Loading...");
 
   try {
@@ -876,17 +1210,18 @@ function renderSub() {
     for (let k = 0; k < 6; k++) {
       let e = TT[w] && TT[w][k]; if (!e) continue;
       if (Array.isArray(e)) e = e[alt[ds] || 0];
+      if (!st[e]) st[e] = [0, 0];
       if (r[k] == 1) { st[e][0]++; st[e][1]++; } else if (r[k] == 2) st[e][1]++;
     }
   });
-  $("sl").innerHTML = Object.keys(SUB).map((s) => {
+  $("sl").innerHTML = Object.keys(st).map((s) => {
     const a = st[s][0], n = st[s][1], pc = n ? a * 100 / n : 0, tp = t * 100;
     let msg;
     if (!n) msg = "No classes marked yet";
     else if (pc >= tp) msg = "On track. You can miss " + Math.max(0, Math.floor(a / t - n + 1e-9)) + " more hours and stay above " + Math.round(tp) + "%";
     else msg = "Attend the next " + Math.ceil((t * n - a) / (1 - t) - 1e-9) + " hours in a row to reach " + Math.round(tp) + "%";
     const col = !n ? "var(--line)" : pc >= tp ? "var(--p)" : pc >= tp - 10 ? "var(--l)" : "var(--a)";
-    return '<div class="sc"><div class="ch"><div><b>' + s + '</b><br><span>' + SUB[s] + '</span></div><div class="pp">' + (n ? Math.round(pc) + "%" : "–") + '</div></div><div class="cb"><div class="bar"><i style="width:' + pc + '%;background:' + col + '"></i></div><div class="ms">' + a + " of " + n + " hours attended. " + msg + '</div></div></div>';
+    return '<div class="sc"><div class="ch"><div><b>' + esc(s) + '</b><br><span>' + esc(SUB[s] || "") + '</span></div><div class="pp">' + (n ? Math.round(pc) + "%" : "–") + '</div></div><div class="cb"><div class="bar"><i style="width:' + pc + '%;background:' + col + '"></i></div><div class="ms">' + a + " of " + n + " hours attended. " + msg + '</div></div></div>';
   }).join("");
   let A = 0, H = 0;
   Object.keys(st).forEach((s) => { A += st[s][0]; H += st[s][1]; });
@@ -902,10 +1237,10 @@ function renderHome() {
   $("hd").textContent = now.toLocaleDateString("en", {weekday:"long", month:"long", day:"numeric"});
   if (!tt) { $("hr").innerHTML = '<p class="ms" style="margin:0">No classes scheduled today.</p>'; $("hs").innerHTML = '<p class="ms" style="margin:0">No classes today.</p>'; $("hn").textContent = "–"; return; }
   for (let k = 0; k < 6; k++) {
-    const s = r[k], e = tt[k], al = Array.isArray(e), lab = al ? e[alt[ds] || 0] : e;
+    const s = r[k], e = tt[k], al = Array.isArray(e), lab = al ? e[alt[ds] || 0] : (e || "");
     if (s == 1 || s == 3) a++; if (s == 1 || s == 2 || s == 3) n++;
-    hr += '<div><button class="c" data-h="' + k + '" data-s="' + s + '" aria-label="Hour ' + (k + 1) + ' ' + lab + ': ' + S[s][0] + '">' + S[s][1] + '</button>' + (al ? '<button class="lb" data-alt="1">' + lab + '</button>' : '<div class="lb">' + lab + '</div>') + '</div>';
-    sc += '<div class="sr"><div class="tm">' + TM[k] + '</div><div class="sn"><b>' + lab + '</b><span>' + SUB[lab] + '</span></div><div class="ss" style="color:' + (s ? COL[s] : "var(--mute)") + '">' + (s ? S[s][0] : "Not marked") + '</div></div>';
+    hr += '<div><button class="c" data-h="' + k + '" data-s="' + s + '" aria-label="Hour ' + (k + 1) + ' ' + esc(lab) + ': ' + S[s][0] + '">' + S[s][1] + '</button>' + (al ? '<button class="lb" data-alt="1">' + esc(lab) + '</button>' : '<div class="lb">' + esc(lab) + '</div>') + '</div>';
+    sc += '<div class="sr"><div class="tm">' + TM[k] + '</div><div class="sn"><b>' + esc(lab) + '</b><span>' + esc(SUB[lab] || "") + '</span></div><div class="ss" style="color:' + (s ? COL[s] : "var(--mute)") + '">' + (s ? S[s][0] : "Not marked") + '</div></div>';
   }
   $("hr").innerHTML = hr; $("hs").innerHTML = sc; $("hn").textContent = a + "/" + n;
 }
@@ -921,7 +1256,7 @@ function render() {
     for (let k = 0; k < 6; k++) {
       const s = r[k]; if (s == 1) att++; if (s == 1 || s == 2) held++;
       const e = TT[w] && TT[w][k], al = Array.isArray(e), lab = al ? e[alt[id(d)] || 0] : (e || "");
-      h += '<td><button class="c" data-day="' + d + '" data-h="' + k + '" data-s="' + s + '" aria-label="' + d + ' hour ' + (k + 1) + ' ' + lab + ': ' + S[s][0] + '">' + S[s][1] + '</button>' + (al ? '<button class="lb" data-day="' + d + '" data-alt="1">' + lab + '</button>' : '<div class="lb">' + lab + '</div>') + '</td>';
+      h += '<td><button class="c" data-day="' + d + '" data-h="' + k + '" data-s="' + s + '" aria-label="' + d + ' hour ' + (k + 1) + ' ' + esc(lab) + ': ' + S[s][0] + '">' + S[s][1] + '</button>' + (al ? '<button class="lb" data-day="' + d + '" data-alt="1">' + esc(lab) + '</button>' : '<div class="lb">' + esc(lab) + '</div>') + '</td>';
     }
     h += "</tr>";
   }
@@ -941,7 +1276,6 @@ $("rows").addEventListener("click", (e) => {
     const k = +b.dataset.h;
     r[k] = (r[k] + 1) % 4;
   } else {
-    // 4-stage day click: 1st Present (1) -> 2nd Absent (2) -> 3rd No class (3) -> 4th Empty (0)
     let nextVal = 1;
     if (r.every((v) => v == 1)) nextVal = 2;
     else if (r.every((v) => v == 2)) nextVal = 3;
@@ -971,10 +1305,17 @@ $("clr").onclick = () => {
 };
 $("leg").innerHTML = S.slice(1).map((s, i) => '<span><i style="background:' + COL[i + 1] + '"></i>' + s[0] + '</span>').join("");
 
-// === Profile ===
-function paintAv(el, photo, name) {
-  el.style.backgroundImage = photo ? "url(" + photo + ")" : "";
-  el.textContent = photo ? "" : (name ? name.trim().charAt(0).toUpperCase() : "?");
+// === Profile (Default WhatsApp-style Silhouette Icon) ===
+function paintAv(el, photo) {
+  if (photo) {
+    el.classList.remove("av-empty");
+    el.style.backgroundImage = "url(" + photo + ")";
+    el.innerHTML = "";
+  } else {
+    el.classList.add("av-empty");
+    el.style.backgroundImage = "";
+    el.innerHTML = SVG_USER;
+  }
 }
 function showProfile() {
   const displayName = P.name || ("Student " + studentId);
@@ -984,11 +1325,11 @@ function showProfile() {
   $("pe").textContent = P.name ? "Edit Profile" : "Set Up";
   $("pm-name").textContent = displayName;
   $("pm-meta").textContent = metaText;
-  paintAv($("av"), P.photo, P.name || studentId);
+  paintAv($("av"), P.photo);
 }
 function openEd() {
   $("nm").value = P.name; $("sm").value = P.sem; $("br").value = P.branch; tmp = P.photo;
-  paintAv($("av2"), tmp, P.name || studentId);
+  paintAv($("av2"), tmp);
 }
 $("pe").onclick = () => { openEd(); page("prof"); };
 $("pc").onclick = () => { openEd(); page("home"); };
@@ -1006,7 +1347,7 @@ $("ph").onchange = (e) => {
       c.width = c.height = z;
       c.getContext("2d").drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, z, z);
       tmp = c.toDataURL("image/jpeg", 0.8);
-      paintAv($("av2"), tmp, $("nm").value);
+      paintAv($("av2"), tmp);
     };
     im.src = rd.result;
   };
@@ -1037,11 +1378,343 @@ function page(n) {
 }
 ["home","att","sup"].forEach((p) => { $("n-" + p).onclick = () => page(p); });
 
+// === ADMIN PANEL LOGIC ===
+let admUsersCache = [], admDonCache = [], admFbCache = [];
+let admSubDraft = {}, admTtDraft = {};
+
+$("adm-tabs").onclick = (e) => {
+  const b = e.target.closest("button[data-atab]"); if (!b) return;
+  const k = b.dataset.atab;
+  ["don","users","fb","notice","tt"].forEach((t) => {
+    $("at-" + t).hidden = t !== k;
+    const btn = $("adm-tabs").querySelector('[data-atab="' + t + '"]');
+    if (btn) btn.className = t === k ? "on" : "";
+  });
+};
+
+$("adm-refresh").onclick = () => loadAdminAll();
+
+async function loadAdminAll() {
+  setSync("Loading...");
+  await Promise.all([loadPortalSettings(), admLoadDonations(), admLoadUsers(), admLoadFeedback()]);
+  admPopulateSettingsUI();
+  setSync("Admin Ready");
+}
+
+// 1. Admin Donations
+async function admLoadDonations() {
+  const box = $("adm-don-list");
+  try {
+    const snap = await getDocs(query(collection(db, "donations"), orderBy("amount", "desc")));
+    admDonCache = [];
+    snap.forEach((d) => admDonCache.push({ id: d.id, ...d.data() }));
+    const total = admDonCache.reduce((s, x) => s + Number(x.amount || 0), 0);
+    $("as-don-amt").textContent = "₹" + total;
+    $("as-don-cnt").textContent = admDonCache.length;
+    $("adm-don-count").textContent = admDonCache.length + " supporters";
+    if (!admDonCache.length) {
+      box.innerHTML = '<p class="ms">No supporters added yet.</p>';
+      return;
+    }
+    box.innerHTML = admDonCache.map((d) =>
+      '<div class="adm-row">' +
+        '<div class="adm-info"><b>' + esc(d.name || "Anonymous") + '</b><span>₹' + Number(d.amount || 0) + '</span></div>' +
+        '<div class="tools">' +
+          '<button type="button" class="pb sm-btn" data-edon="' + d.id + '">Edit</button>' +
+          '<button type="button" class="pb sm-btn danger" data-ddon="' + d.id + '">Delete</button>' +
+        '</div>' +
+      '</div>'
+    ).join("");
+  } catch (err) {
+    box.innerHTML = '<div class="err">Failed to load donations. Check Firestore Rules.</div>';
+  }
+}
+
+$("adm-don-list").onclick = async (e) => {
+  const eb = e.target.closest("[data-edon]");
+  if (eb) {
+    const item = admDonCache.find((x) => x.id === eb.dataset.edon);
+    if (!item) return;
+    $("adm-don-id").value = item.id;
+    $("adm-don-name").value = item.name || "";
+    $("adm-don-amt").value = item.amount || "";
+    $("adm-don-form-title").textContent = "Edit Supporter";
+    $("adm-don-edit-tag").textContent = "Editing";
+    $("adm-don-cancel").hidden = false;
+    $("adm-don-name").focus();
+    return;
+  }
+  const dbBtn = e.target.closest("[data-ddon]");
+  if (dbBtn) {
+    if (!confirm("Delete this supporter from the wall?")) return;
+    await deleteDoc(doc(db, "donations", dbBtn.dataset.ddon));
+    toast("Supporter deleted");
+    admLoadDonations();
+    loadTopDonors();
+  }
+};
+
+function resetDonForm() {
+  $("adm-don-id").value = "";
+  $("adm-don-name").value = "";
+  $("adm-don-amt").value = "";
+  $("adm-don-form-title").textContent = "Add Supporter";
+  $("adm-don-edit-tag").textContent = "";
+  $("adm-don-cancel").hidden = true;
+}
+$("adm-don-cancel").onclick = resetDonForm;
+
+$("adm-don-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const idVal = $("adm-don-id").value;
+  const name = $("adm-don-name").value.trim();
+  const amount = Number($("adm-don-amt").value);
+  if (!name || !amount) return;
+  $("adm-don-save").disabled = true;
+  try {
+    if (idVal) {
+      await updateDoc(doc(db, "donations", idVal), { name, amount });
+      $("adm-don-msg").textContent = "Supporter updated!";
+    } else {
+      await addDoc(collection(db, "donations"), { name, amount, createdAt: Date.now() });
+      $("adm-don-msg").textContent = "Supporter added!";
+    }
+    $("adm-don-msg").hidden = false;
+    setTimeout(() => { $("adm-don-msg").hidden = true; }, 2500);
+    resetDonForm();
+    admLoadDonations();
+    loadTopDonors();
+  } catch (err) {
+    alert("Error saving supporter: " + err.message);
+  } finally {
+    $("adm-don-save").disabled = false;
+  }
+};
+
+// 2. Admin Students Overview
+async function admLoadUsers() {
+  const box = $("adm-u-list");
+  try {
+    const snap = await getDocs(collection(db, "users"));
+    admUsersCache = [];
+    snap.forEach((d) => {
+      const u = d.data();
+      if ((u.email || "").toLowerCase() === ADMIN_EMAIL) return;
+      admUsersCache.push({ id: d.id, ...u });
+    });
+    $("as-users").textContent = admUsersCache.length;
+    $("adm-u-count").textContent = admUsersCache.length + " students";
+    renderAdmUsers();
+  } catch (err) {
+    box.innerHTML = '<div class="err">Failed to load students. Check Firestore Security Rules.</div>';
+  }
+}
+
+function renderAdmUsers() {
+  const q = ($("adm-u-search").value || "").trim().toLowerCase();
+  const list = admUsersCache.filter((u) => {
+    const str = [u.profile?.name, u.studentId, u.email, u.profile?.branch, "sem " + (u.profile?.sem || "")].join(" ").toLowerCase();
+    return !q || str.includes(q);
+  });
+  const box = $("adm-u-list");
+  if (!list.length) { box.innerHTML = '<p class="ms">No matching students found.</p>'; return; }
+  box.innerHTML = list.map((u) => {
+    const nm = u.profile?.name || "(Profile incomplete)";
+    const days = Object.keys(u.attendance || {}).length;
+    const meta = [
+      u.studentId ? "ID: " + u.studentId : "",
+      u.profile?.sem ? "Sem " + u.profile.sem : "",
+      u.profile?.branch || "",
+      u.email || ""
+    ].filter(Boolean).join(" · ");
+    return '<div class="adm-row">' +
+      '<div class="adm-info"><b>' + esc(nm) + '</b><span>' + esc(meta) + '</span></div>' +
+      '<span class="badge">' + days + ' days marked</span>' +
+    '</div>';
+  }).join("");
+}
+$("adm-u-search").oninput = renderAdmUsers;
+
+// 3. Admin Feedback Inbox
+async function admLoadFeedback() {
+  const box = $("adm-fb-list");
+  try {
+    const snap = await getDocs(query(collection(db, "feedback"), orderBy("createdAt", "desc")));
+    admFbCache = [];
+    snap.forEach((d) => admFbCache.push({ id: d.id, ...d.data() }));
+    const openCnt = admFbCache.filter((x) => x.status !== "resolved").length;
+    $("as-fb-open").textContent = openCnt;
+    $("adm-fb-count").textContent = admFbCache.length + " total (" + openCnt + " open)";
+    if (!admFbCache.length) {
+      box.innerHTML = '<p class="ms">No feedback messages yet.</p>';
+      return;
+    }
+    box.innerHTML = admFbCache.map((f) => {
+      const res = f.status === "resolved";
+      const dt = f.createdAt ? new Date(f.createdAt).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+      const stars = "★".repeat(f.rating || 5) + "☆".repeat(5 - (f.rating || 5));
+      return '<div class="fb-card' + (res ? ' resolved' : '') + '">' +
+        '<div class="fb-head">' +
+          '<div><b>' + esc(f.from || "Guest") + '</b> <span class="badge">' + esc(f.category || "General") + '</span> <span class="badge ' + (res ? 'b-ok' : 'b-warn') + '">' + (res ? "Resolved" : "Open") + '</span></div>' +
+          '<div class="ms" style="color:var(--saffron);font-weight:700">' + stars + ' <span style="color:var(--mute);font-weight:500">· ' + esc(dt) + '</span></div>' +
+        '</div>' +
+        '<div class="fb-msg-txt">' + esc(f.message || "") + '</div>' +
+        '<div class="tools">' +
+          '<button type="button" class="pb sm-btn" data-tfb="' + f.id + '" data-cur="' + (res ? "resolved" : "open") + '">' + (res ? "Reopen" : "✓ Mark Resolved") + '</button>' +
+          '<button type="button" class="pb sm-btn danger" data-dfb="' + f.id + '">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  } catch (err) {
+    box.innerHTML = '<div class="err">Failed to load feedback. Check Firestore Security Rules.</div>';
+  }
+}
+
+$("adm-fb-list").onclick = async (e) => {
+  const tb = e.target.closest("[data-tfb]");
+  if (tb) {
+    const next = tb.dataset.cur === "resolved" ? "open" : "resolved";
+    await updateDoc(doc(db, "feedback", tb.dataset.tfb), { status: next });
+    admLoadFeedback();
+    return;
+  }
+  const dbBtn = e.target.closest("[data-dfb]");
+  if (dbBtn) {
+    if (!confirm("Delete this feedback message?")) return;
+    await deleteDoc(doc(db, "feedback", dbBtn.dataset.dfb));
+    admLoadFeedback();
+  }
+};
+
+// 4 & 5. Admin Notice, Portal Settings, Subjects & Timetable
+function admPopulateSettingsUI() {
+  $("adm-n-on").checked = portalSettings.noticeEnabled;
+  $("adm-n-type").value = portalSettings.noticeType || "info";
+  $("adm-n-txt").value = portalSettings.noticeText || "";
+
+  $("adm-s-upi").value = CFG.upiId || "";
+  $("adm-s-wa").value = CFG.whatsappNumber || "";
+  $("adm-s-maint").checked = portalSettings.maintenanceMode;
+  $("adm-s-mmsg").value = portalSettings.maintenanceMsg || "";
+
+  admSubDraft = { ...SUB };
+  admTtDraft = JSON.parse(JSON.stringify(TT));
+  renderAdmSubjects();
+  renderAdmTimetable();
+}
+
+$("adm-n-save").onclick = async () => {
+  try {
+    await setDoc(doc(db, "settings", "portal"), {
+      noticeEnabled: $("adm-n-on").checked,
+      noticeType: $("adm-n-type").value,
+      noticeText: $("adm-n-txt").value.trim()
+    }, { merge: true });
+    await loadPortalSettings();
+    $("adm-n-msg").textContent = "Notice banner saved!";
+    $("adm-n-msg").hidden = false;
+    setTimeout(() => { $("adm-n-msg").hidden = true; }, 2500);
+  } catch (err) { alert("Error: " + err.message); }
+};
+
+$("adm-s-save").onclick = async () => {
+  try {
+    await setDoc(doc(db, "settings", "portal"), {
+      upiId: $("adm-s-upi").value.trim() || DEFAULT_CFG.upiId,
+      whatsappNumber: $("adm-s-wa").value.trim() || DEFAULT_CFG.whatsappNumber,
+      maintenanceMode: $("adm-s-maint").checked,
+      maintenanceMsg: $("adm-s-mmsg").value.trim()
+    }, { merge: true });
+    await loadPortalSettings();
+    $("adm-s-msg").textContent = "Portal settings saved!";
+    $("adm-s-msg").hidden = false;
+    setTimeout(() => { $("adm-s-msg").hidden = true; }, 2500);
+  } catch (err) { alert("Error: " + err.message); }
+};
+
+function renderAdmSubjects() {
+  const keys = Object.keys(admSubDraft);
+  $("adm-sub-list").innerHTML = keys.map((k) =>
+    '<div class="adm-row">' +
+      '<div class="adm-info"><b>' + esc(k) + '</b><span>' + esc(admSubDraft[k]) + '</span></div>' +
+      '<button type="button" class="pb sm-btn danger" data-dsub="' + esc(k) + '">Remove</button>' +
+    '</div>'
+  ).join("");
+}
+$("adm-sub-list").onclick = (e) => {
+  const b = e.target.closest("[data-dsub]"); if (!b) return;
+  delete admSubDraft[b.dataset.dsub];
+  renderAdmSubjects();
+};
+$("adm-sub-add").onclick = () => {
+  const c = $("adm-sub-code").value.trim();
+  const f = $("adm-sub-fac").value.trim();
+  if (!c) return;
+  admSubDraft[c] = f || "Faculty not listed";
+  $("adm-sub-code").value = "";
+  $("adm-sub-fac").value = "";
+  renderAdmSubjects();
+};
+$("adm-sub-save").onclick = async () => {
+  try {
+    await setDoc(doc(db, "settings", "portal"), { subjects: admSubDraft }, { merge: true });
+    SUB = { ...admSubDraft };
+    $("adm-sub-msg").textContent = "Subjects saved to database!";
+    $("adm-sub-msg").hidden = false;
+    setTimeout(() => { $("adm-sub-msg").hidden = true; }, 2500);
+  } catch (err) { alert("Error: " + err.message); }
+};
+
+function renderAdmTimetable() {
+  const days = [[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"]];
+  $("adm-tt-rows").innerHTML = days.map(([d, lbl]) => {
+    const arr = admTtDraft[d] || ["","","","","",""];
+    return '<tr><td style="font-weight:700">' + lbl + '</td>' + [0,1,2,3,4,5].map((h) => {
+      const v = Array.isArray(arr[h]) ? arr[h].join(" / ") : (arr[h] || "");
+      return '<td><input data-ttd="' + d + '" data-tth="' + h + '" value="' + esc(v) + '"></td>';
+    }).join("") + '</tr>';
+  }).join("");
+}
+
+$("adm-tt-save").onclick = async () => {
+  const newTT = {};
+  $("adm-tt-rows").querySelectorAll("input[data-ttd]").forEach((inp) => {
+    const d = inp.dataset.ttd, h = +inp.dataset.tth;
+    if (!newTT[d]) newTT[d] = ["","","","","",""];
+    const val = inp.value.trim();
+    if (val.includes("/")) {
+      const parts = val.split("/").map((x) => x.trim()).filter(Boolean);
+      newTT[d][h] = parts.length > 1 ? parts : (parts[0] || "");
+    } else {
+      newTT[d][h] = val;
+    }
+  });
+  try {
+    await setDoc(doc(db, "settings", "portal"), { timetable: newTT }, { merge: true });
+    TT = newTT;
+    admTtDraft = JSON.parse(JSON.stringify(newTT));
+    $("adm-tt-msg").textContent = "Timetable updated for all students!";
+    $("adm-tt-msg").hidden = false;
+    setTimeout(() => { $("adm-tt-msg").hidden = true; }, 2500);
+  } catch (err) { alert("Error: " + err.message); }
+};
+
+$("adm-tt-reset").onclick = async () => {
+  if (!confirm("Reset subjects and timetable back to the original defaults?")) return;
+  try {
+    await setDoc(doc(db, "settings", "portal"), { subjects: DEFAULT_SUB, timetable: DEFAULT_TT }, { merge: true });
+    SUB = { ...DEFAULT_SUB };
+    TT = JSON.parse(JSON.stringify(DEFAULT_TT));
+    admPopulateSettingsUI();
+    toast("Timetable reset to default");
+  } catch (err) { alert("Error: " + err.message); }
+};
+
 // === UPI QR, Copy, WhatsApp Screenshot & Top Supporters ===
 $("upi-txt").textContent = CFG.upiId;
-const upiUri = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName) + "&cu=INR";
 $("upi-qr").onerror = function () {
   this.onerror = null;
+  const upiUri = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName) + "&cu=INR";
   this.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(upiUri);
 };
 
@@ -1061,7 +1734,12 @@ async function loadTopDonors() {
   const box = $("donors-list");
   try {
     const snap = await getDocs(query(collection(db, "donations"), orderBy("amount", "desc"), limit(10)));
-    if (snap.empty) { box.classList.remove("ms"); box.innerHTML = '<div class="wall-empty"><div style="font-size:2rem">🌟</div><b>Be the first supporter</b>Your name could be right here, at the top of the wall.</div>'; return; }
+    if (snap.empty) {
+      window.__stats(0, 0);
+      box.classList.remove("ms");
+      box.innerHTML = '<div class="wall-empty"><div style="font-size:2rem">🌟</div><b>Be the first supporter</b>Your name could be right here, at the top of the wall.</div>';
+      return;
+    }
     box.innerHTML = ""; box.classList.remove("ms");
     const items = []; snap.forEach((x) => items.push(x.data()));
     const top = Math.max(1, ...items.map((d) => Number(d.amount || 0)));
@@ -1095,7 +1773,7 @@ async function loadTopDonors() {
   }
 }
 
-// === Motion switch ===
+// === Motion switch & effects ===
 const root = document.documentElement;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const setMotion = (on) => { root.classList.toggle("fm", on); $("mo-tog").textContent = "✨ Animations: " + (on ? "On" : "Off"); $("mo-tog").setAttribute("aria-pressed", on); };
@@ -1103,12 +1781,9 @@ setMotion(!reduced);
 $("mo-tog").onclick = () => { setMotion(!root.classList.contains("fm")); };
 const mo = () => root.classList.contains("fm");
 
-// rotating word
 const words = ["student", "learner", "friend", "topper", "classmate"]; let wi = 0;
 setInterval(() => { if (!mo()) return; wi = (wi + 1) % words.length; const w = $("rw"); w.textContent = words[wi]; w.style.animation = "none"; void w.offsetWidth; w.style.animation = ""; }, 2400);
 
-// toast, coin rain, hearts
-let tt;
 const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); };
 function rain() {
   if (!mo()) return;
@@ -1125,7 +1800,6 @@ $("pg-sup").addEventListener("pointerdown", (e) => {
   document.body.appendChild(h); setTimeout(() => h.remove(), 1300);
 });
 
-// count-up numbers
 function countUp(el, n, pre) {
   if (!mo()) { el.textContent = (pre || "") + n; return; }
   const t0 = performance.now(), D = 1300;
@@ -1134,14 +1808,12 @@ function countUp(el, n, pre) {
 }
 window.__stats = (amt, n) => { countUp($("st-amt"), amt, "₹"); countUp($("st-n"), n, ""); };
 
-// 3D tilt on QR and magnetic pay button
 const qw = document.querySelector(".qr-wrap");
 qw.addEventListener("pointermove", (e) => { if (!mo()) return; const r = qw.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; qw.style.transform = "perspective(600px) rotateX(" + (-y * 12) + "deg) rotateY(" + (x * 14) + "deg)"; });
 qw.addEventListener("pointerleave", () => { qw.style.transform = ""; });
-["wa-btn"].forEach((id) => $(id).addEventListener("click", () => { rain(); toast("Thank you for supporting 💜"); }));
+$("wa-btn").addEventListener("click", () => { rain(); toast("Thank you for supporting 💜"); });
 $("cp-upi").addEventListener("click", () => { const b = $("cp-upi"); b.innerHTML = '<span class="ck">✓</span>&nbsp;Copied'; setTimeout(() => { b.textContent = "Copy ID"; }, 2000); toast("UPI ID copied 💜"); });
 
-// === Confetti ===
 function burst(x, y) {
   if (!document.documentElement.classList.contains("fm")) return;
   const cols = ["#f43f5e","#f59e0b","#22c55e","#06b6d4","#6366f1","#ec4899","#facc15"];
@@ -1159,26 +1831,46 @@ function burst(x, y) {
   }
 }
 ["cp-upi", "wa-btn"].forEach((id) => $(id).addEventListener("click", (e) => burst(e.clientX, e.clientY)));
-// === Feedback ===
+
+// === In-App Feedback (Saves directly to Firestore) ===
 let rating = 5;
 const paintStars = () => { [].forEach.call($("stars").children, (b) => { b.className = +b.dataset.v <= rating ? "on" : ""; }); };
 $("stars").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; rating = +b.dataset.v; paintStars(); };
 paintStars();
 
-$("fb-send").onclick = () => {
-  const msg = $("fb-msg").value.trim(); if (!msg) { $("fb-msg").focus(); return; }
+$("fb-send").onclick = async () => {
+  $("fb-ok").hidden = true;
+  $("fb-err").hidden = true;
+  const msg = $("fb-msg").value.trim();
+  if (!msg) { $("fb-msg").focus(); return; }
   const cat = $("fb-type").value;
   const who = uid
     ? (P.name || "Student") + " (ID: " + studentId + ", Sem " + P.sem + (P.branch ? ", " + P.branch : "") + ")"
     : "Guest (Before Login)";
-  const sub = "[Attendance Portal] " + cat + " (" + rating + "/5)";
-  const body = "From: " + who + "\nRating: " + rating + "/5\nCategory: " + cat + "\n\n" + msg;
-  window.location.href = "mailto:" + encodeURIComponent(CFG.feedbackEmail) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(body);
-  $("fb-msg").value = "";
-  $("fb-ok").textContent = "Opening your email client to send feedback.";
-  $("fb-ok").hidden = false;
+  $("fb-send").disabled = true;
+  try {
+    await addDoc(collection(db, "feedback"), {
+      from: who,
+      email: userEmail || "",
+      rating,
+      category: cat,
+      message: msg,
+      status: "open",
+      createdAt: Date.now()
+    });
+    $("fb-msg").value = "";
+    $("fb-ok").textContent = "Thank you! Your feedback has been submitted.";
+    $("fb-ok").hidden = false;
+    toast("Feedback submitted 💜");
+  } catch (err) {
+    $("fb-err").textContent = "Could not send feedback. Check Firestore Rules.";
+    $("fb-err").hidden = false;
+  } finally {
+    $("fb-send").disabled = false;
+  }
 };
 
+loadPortalSettings();
 loadTopDonors();
 </script>
 <script>
